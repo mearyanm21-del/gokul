@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gokuldham ki Ek Khaas Khoj 💛</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Hind:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary:  #8B1E3F;
+    --accent:   #FF8A65;
+    --gold:     #F7C948;
+    --cream:    #FFF8F5;
+    --green:    #2E7D32;
+    --text:     #3E2D2D;
+    --subtext:  #7A5C5C;
+    --peach:    #FFE4D6;
+    --card:     rgba(255,255,255,0.92);
+    --border:   rgba(139,30,63,0.12);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  /* ── BACKGROUND with floating hearts ── */
+  body {
+    font-family: 'Hind', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+  .bg-hearts {
+    position: fixed; inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .bg-heart {
+    position: absolute;
+    opacity: 0.045;
+    font-size: 32px;
+    animation: bgFloat linear infinite;
+    user-select: none;
+  }
+  @keyframes bgFloat {
+    0%   { transform: translateY(110vh) rotate(0deg); }
+    100% { transform: translateY(-20vh) rotate(30deg); }
+  }
+
+  /* ── TOP BORDER ── */
+  .top-border {
+    height: 5px;
+    background: linear-gradient(90deg, var(--primary), var(--accent), var(--gold), var(--accent), var(--primary));
+    position: relative; z-index: 10;
+  }
+
+  /* ── HEADER ── */
+  .notice-board-header {
+    background: linear-gradient(135deg, #6B1230 0%, #8B1E3F 50%, #6B1230 100%);
+    padding: 30px 20px 24px;
+    text-align: center;
+    position: relative; z-index: 10;
+    box-shadow: 0 4px 24px rgba(107,18,48,0.35);
+  }
+  .notice-board-header::before {
+    content: '🌟 गोकुलधाम सोसाइटी 🌟';
+    display: block;
+    font-family: 'Baloo 2', cursive;
+    font-size: 12px;
+    color: var(--gold);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    opacity: 0.9;
+  }
+  .header-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(22px, 5vw, 36px);
+    font-weight: 800;
+    color: #fff;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.25);
+    line-height: 1.2;
+  }
+  .header-sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    margin-top: 6px;
+    font-weight: 600;
+  }
+  .header-nails {
+    position: absolute; top: 16px; left: 20px;
+    width: 13px; height: 13px;
+    background: radial-gradient(circle at 35% 35%, #FFD700, #B8860B);
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+  }
+  .header-nails.right { left:auto; right:20px; }
+
+  /* ── PROGRESS ── */
+  .progress-section {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    position: relative; z-index: 10;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .progress-label {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--primary);
+    white-space: nowrap;
+  }
+  .progress-bar-wrap {
+    flex: 1;
+    height: 16px;
+    background: #f5e8e8;
+    border-radius: 20px;
+    overflow: hidden;
+    min-width: 120px;
+    position: relative;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 20px;
+    transition: width 0.6s cubic-bezier(0.34,1.56,0.64,1);
+    width: 0%;
+    position: relative;
+    overflow: hidden;
+  }
+  .progress-bar-fill::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.35) 50%, transparent 100%);
+    animation: shimmer 2s linear infinite;
+  }
+  @keyframes shimmer {
+    0%   { transform: translateX(-100%); }
+    100% { transform: translateX(300%); }
+  }
+  .progress-pct {
+    font-family: 'Baloo 2', cursive;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--primary);
+    min-width: 36px;
+    text-align: right;
+  }
+  .progress-label-small {
+    font-family: 'Baloo 2', cursive;
+    font-size: 11px;
+    color: var(--subtext);
+    width: 100%;
+    padding-left: 2px;
+    margin-top: -4px;
+  }
+
+  /* ── MAIN ── */
+  .main { max-width: 760px; margin: 0 auto; padding: 28px 16px 80px; position: relative; z-index: 5; }
+
+  /* ── SCREEN SYSTEM ── */
+  .screen { display: none; }
+  .screen.active {
+    display: block;
+    animation: fadeSlide 0.45s ease;
+  }
+  @keyframes fadeSlide {
+    from { opacity:0; transform: translateY(20px) scale(0.98); }
+    to   { opacity:1; transform: translateY(0)    scale(1);    }
+  }
+
+  /* ── NOTICE CARD ── */
+  .notice-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 32px;
+    margin-bottom: 24px;
+    position: relative;
+    backdrop-filter: blur(14px);
+    box-shadow:
+      0 10px 35px rgba(0,0,0,0.07),
+      0 2px 8px rgba(0,0,0,0.04);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .notice-card:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      0 18px 45px rgba(0,0,0,0.1),
+      0 4px 12px rgba(0,0,0,0.05);
+  }
+  .notice-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 24px; right: 24px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--accent), var(--gold));
+    border-radius: 0 0 6px 6px;
+  }
+  .notice-pin {
+    position: absolute; top:-10px; left:50%;
+    transform: translateX(-50%);
+    width: 20px; height: 20px;
+    background: radial-gradient(circle at 35% 35%, #FFD700, #B8860B);
+    border-radius: 50%;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+    z-index: 2;
+  }
+  .puzzle-number {
+    font-family: 'Baloo 2', cursive;
+    font-size: 11px; font-weight: 800;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .puzzle-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(20px,4vw,27px);
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 8px;
+    line-height: 1.25;
+  }
+  .puzzle-desc {
+    font-size: 15px;
+    color: var(--subtext);
+    line-height: 1.8;
+    margin-bottom: 22px;
+  }
+
+  /* ── BUTTONS ── */
+  .btn-primary {
+    background: linear-gradient(135deg, #6B1230, var(--primary));
+    color: #fff;
+    border: none;
+    padding: 14px 32px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 16px; font-weight: 700;
+    border-radius: 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(107,18,48,0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    letter-spacing: 0.4px;
+    position: relative; overflow: hidden;
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at center, rgba(255,255,255,0.25) 0%, transparent 70%);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(107,18,48,0.38); }
+  .btn-primary:hover::after { opacity: 1; }
+  .btn-primary:active { transform: translateY(0); }
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  .btn-gold {
+    background: linear-gradient(135deg, #E8B820, var(--gold));
+    color: var(--primary);
+    border: none;
+    padding: 14px 32px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 16px; font-weight: 800;
+    border-radius: 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(232,184,32,0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .btn-gold:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(232,184,32,0.45); }
+  .btn-gold:active { transform: translateY(0); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--primary);
+    border: 2px solid rgba(139,30,63,0.35);
+    padding: 10px 22px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 14px; font-weight: 700;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  /* mobile full-width buttons */
+  @media(max-width:480px){
+    .btn-primary, .btn-gold { width: 100%; }
+  }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 32px; left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--green);
+    color: #fff;
+    padding: 13px 26px;
+    border-radius: 50px;
+    font-family: 'Baloo 2', cursive;
+    font-weight: 700; font-size: 15px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.2);
+    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    z-index: 1000;
+    white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .toast.error { background: #C0392B; }
+
+  /* ══ PUZZLE 1 — CHARACTER MATCH ══ */
+  .char-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 20px 0;
+  }
+  .char-col { display: flex; flex-direction: column; gap: 8px; }
+  .char-col-label {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 800; font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 2px;
+  }
+  .match-item {
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: 'Baloo 2', cursive;
+    font-weight: 600; font-size: 14px;
+    text-align: center;
+    user-select: none;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  .match-item:hover  { border-color: var(--accent); background: #fff5f0; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(255,138,101,0.2); }
+  .match-item.selected { background: #fff0e8; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255,138,101,0.18); }
+  .match-item.correct  { background: #f0faf2; border-color: var(--green); color: var(--green); }
+  .match-item.wrong    { background: #fff0f0; border-color: #e53935; color: #e53935; animation: shake 0.4s ease; }
+  .match-item.disabled { pointer-events: none; }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25%     { transform: translateX(-5px); }
+    75%     { transform: translateX(5px); }
+  }
+  .p1-score-display {
+    text-align: center;
+    font-family: 'Baloo 2', cursive;
+    font-size: 17px; font-weight: 800;
+    color: var(--primary);
+    padding: 14px;
+    background: #fff5f0;
+    border-radius: 12px;
+    border: 1.5px solid var(--peach);
+    margin-top: 16px;
+  }
+
+  /* ══ PUZZLE 2 — DIALOGUE FILL ══ */
+  .dialogue-card {
+    background: linear-gradient(135deg, #fff8f5, #fff);
+    border: 1.5px solid var(--peach);
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 16px;
+  }
+  .dialogue-char {
+    font-family: 'Baloo 2', cursive;
+    font-size: 11px; font-weight: 800;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .dialogue-text {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--text);
+    font-weight: 600;
+  }
+  .dialogue-blank {
+    display: inline-block;
+    min-width: 100px;
+    border-bottom: 2.5px solid var(--primary);
+    margin: 0 4px;
+    vertical-align: bottom;
+    text-align: center;
+    font-family: 'Baloo 2', cursive;
+    font-weight: 800;
+    color: var(--primary);
+    font-size: 16px;
+    padding: 0 4px 2px;
+  }
+  .dialogue-options {
+    display: flex; flex-wrap: wrap;
+    gap: 10px; margin-top: 16px;
+  }
+  .opt-btn {
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 50px;
+    padding: 9px 20px;
+    font-family: 'Baloo 2', cursive;
+    font-weight: 700; font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--text);
+  }
+  .opt-btn:hover         { border-color: var(--accent); background: #fff5f0; transform: translateY(-1px); }
+  .opt-btn.selected-opt  { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .opt-btn.correct-opt   { background: var(--green); color: #fff; border-color: var(--green); }
+  .opt-btn.wrong-opt     { background: #e53935; color: #fff; border-color: #e53935; }
+  .opt-btn:disabled      { pointer-events: none; }
+  .d2-progress {
+    font-family: 'Baloo 2', cursive;
+    font-size: 12px; color: #bbb;
+    margin-bottom: 12px;
+  }
+
+  /* ══ PUZZLE 3 — EMOJI DECODE ══ */
+  .emoji-puzzle {
+    background: linear-gradient(135deg, #fff8f5, #fff5ee);
+    border-radius: 16px;
+    border: 1.5px solid var(--peach);
+    padding: 24px 22px;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .emoji-row {
+    font-size: clamp(32px,8vw,50px);
+    letter-spacing: 8px;
+    margin: 12px 0 16px;
+    display: block;
+  }
+  .emoji-hint { font-size: 13px; color: #aaa; margin-bottom: 14px; font-style: italic; }
+  .emoji-q-num {
+    font-family: 'Baloo 2', cursive;
+    font-size: 11px; font-weight: 800;
+    color: var(--accent);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .emoji-answer-input {
+    width: 100%; max-width: 300px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 16px; font-weight: 700;
+    color: var(--text);
+    text-align: center;
+    outline: none;
+    transition: all 0.2s;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .emoji-answer-input:focus        { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255,138,101,0.15); }
+  .emoji-answer-input.correct-input{ border-color: var(--green); background: #f0faf2; }
+  .emoji-answer-input.wrong-input  { border-color: #e53935; background: #fff0f0; animation: shake 0.4s ease; }
+  .emoji-check-btn {
+    margin-top: 14px;
+    background: var(--accent);
+    color: #fff; border: none;
+    padding: 11px 28px;
+    font-family: 'Baloo 2', cursive;
+    font-weight: 800; font-size: 15px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 14px rgba(255,138,101,0.35);
+  }
+  .emoji-check-btn:hover    { transform: translateY(-2px); }
+  .emoji-check-btn:disabled { opacity: 0.5; pointer-events: none; }
+  .emoji-nav {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 16px; flex-wrap: wrap; gap: 10px;
+  }
+  .emoji-status-dots { display: flex; gap: 6px; }
+  .e-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: #e8d5d5;
+    transition: background 0.3s;
+  }
+  .e-dot.solved { background: var(--green); }
+  .e-dot.active { background: var(--accent); }
+
+  /* ══ PUZZLE 4 — WORD SEARCH ══ */
+  .wordsearch-wrap { overflow-x: auto; padding-bottom: 8px; }
+  .wordsearch-grid {
+    display: inline-grid;
+    gap: 3px; margin: 16px 0;
+    user-select: none;
+  }
+  .ws-cell {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(139,30,63,0.1);
+    border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Baloo 2', cursive;
+    font-weight: 800; font-size: 14px;
+    color: var(--text);
+    cursor: pointer;
+    transition: background 0.12s;
+    background: #fff;
+    text-transform: uppercase;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .ws-cell:hover    { background: #fff0e8; }
+  .ws-cell.selecting{ background: #ffe4d6; border-color: var(--accent); }
+  .ws-cell.found    { background: linear-gradient(135deg, #fff3cd, #F7C948); border-color: var(--gold); color: var(--primary); }
+  .ws-cell.found:hover { background: linear-gradient(135deg, #fff3cd, #F7C948); }
+  .word-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+  .word-chip {
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 50px;
+    padding: 6px 14px;
+    font-family: 'Baloo 2', cursive;
+    font-weight: 700; font-size: 13px;
+    color: var(--text);
+    transition: all 0.2s;
+  }
+  .word-chip.found-word { background: #f0faf2; border-color: var(--green); color: var(--green); text-decoration: line-through; }
+
+  /* ══ WELCOME SCREEN ══ */
+  #screen-welcome { text-align: center; padding: 10px 0; }
+  .welcome-icon {
+    font-size: 70px; display: block; margin: 0 auto 18px;
+    animation: bounce 2.2s infinite ease-in-out;
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-14px); }
+  }
+  .welcome-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(22px,5vw,36px);
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1.25; margin-bottom: 14px;
+  }
+  .welcome-text {
+    font-size: 15px; color: var(--subtext);
+    line-height: 1.9; max-width: 480px;
+    margin: 0 auto 26px;
+  }
+  .rules-wrap {
+    background: linear-gradient(135deg, #fff8f5, #fff5ee);
+    border: 1.5px solid var(--peach);
+    border-radius: 16px;
+    padding: 22px 24px;
+    text-align: left; margin-bottom: 28px;
+  }
+  .rules-title { font-family:'Baloo 2',cursive; font-weight:800; font-size:15px; color:var(--primary); margin-bottom:14px; }
+  .rule-item { display:flex; align-items:flex-start; gap:10px; margin-bottom:11px; font-size:14px; color:var(--subtext); line-height:1.6; }
+  .rule-num {
+    background: var(--accent); color:#fff;
+    width:22px; height:22px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Baloo 2',cursive; font-weight:800; font-size:12px;
+    flex-shrink:0; margin-top:1px;
+  }
+
+  /* ══ LOVE LETTER SCREEN ══ */
+  #screen-love { text-align:center; padding:10px 0; }
+
+  .love-envelope {
+    width: 150px; height: 115px;
+    margin: 24px auto 10px;
+    position: relative;
+    cursor: pointer;
+    animation: envBreath 2s ease-in-out infinite;
+  }
+  @keyframes envBreath {
+    0%,100% { transform: scale(1); }
+    50%      { transform: scale(1.05); }
+  }
+  .love-envelope:hover { animation: none; transform: scale(1.07); transition: transform 0.3s ease; }
+  .env-body {
+    width: 150px; height: 115px;
+    background: linear-gradient(160deg, #a31545, #6B1230);
+    border-radius: 6px;
+    position: absolute;
+    box-shadow: 0 12px 36px rgba(107,18,48,0.5), 0 4px 12px rgba(0,0,0,0.2);
+  }
+  .env-flap {
+    width:0; height:0;
+    border-left:75px solid transparent;
+    border-right:75px solid transparent;
+    border-top:68px solid #8B1E3F;
+    position:absolute; top:0; left:0;
+    transform-origin: top center;
+    transition: transform 0.65s cubic-bezier(0.25,0.46,0.45,0.94);
+    z-index:2;
+  }
+  .env-flap.open { transform: rotateX(185deg); }
+  .env-heart {
+    position:absolute; top:50%; left:50%;
+    transform:translate(-50%,-50%);
+    font-size:46px;
+    transition: all 0.65s ease;
+    z-index:3;
+  }
+  .env-triangle-bottom {
+    width:0; height:0;
+    border-left:75px solid transparent;
+    border-right:75px solid transparent;
+    border-bottom:60px solid #5a1028;
+    position:absolute; bottom:0; left:0;
+    z-index:1;
+  }
+  .love-btn-wrap { margin: 8px auto 28px; }
+
+  /* Letter slides out */
+  .letter-wrap {
+    display: none;
+    max-width: 500px;
+    margin: 0 auto;
+    text-align: left;
+  }
+  .letter-paper {
+    background: #fffdf9;
+    border: 1px solid rgba(247,201,72,0.4);
+    border-radius: 16px;
+    padding: 36px 32px;
+    box-shadow:
+      0 20px 60px rgba(107,18,48,0.1),
+      0 4px 16px rgba(0,0,0,0.06),
+      inset 0 1px 0 rgba(255,255,255,0.8);
+    position: relative;
+    animation: letterSlide 0.7s cubic-bezier(0.34,1.56,0.64,1) forwards;
+  }
+  @keyframes letterSlide {
+    from { opacity:0; transform: translateY(30px) scale(0.96); }
+    to   { opacity:1; transform: translateY(0)    scale(1);    }
+  }
+  .letter-paper::before {
+    content: '';
+    position: absolute;
+    left: 60px; top: 0; bottom: 0;
+    width: 1px;
+    background: rgba(247,201,72,0.3);
+  }
+  .letter-lines {
+    position: absolute; inset: 0;
+    border-radius: 16px; overflow: hidden;
+    pointer-events: none;
+  }
+  .letter-dear {
+    font-family: 'Baloo 2', cursive;
+    font-size: 18px; font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 18px;
+    display: block;
+  }
+  .letter-body {
+    font-family: 'Hind', sans-serif;
+    font-size: 15.5px;
+    color: #4a3030;
+    line-height: 2;
+  }
+  .letter-body p { margin-bottom: 16px; }
+  .letter-sig {
+    font-family: 'Baloo 2', cursive;
+    font-size: 16px; font-weight: 800;
+    color: var(--primary);
+    margin-top: 24px;
+    display: block;
+  }
+  /* typewriter cursor */
+  .tw-cursor {
+    display: inline-block;
+    width: 2px; height: 1em;
+    background: var(--accent);
+    margin-left: 2px;
+    vertical-align: text-bottom;
+    animation: blink 0.8s step-end infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0;} }
+
+  /* congrats banner */
+  .congrats-banner {
+    font-family: 'Baloo 2', cursive;
+    font-size: 12px; font-weight: 800;
+    color: var(--primary);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    background: var(--gold);
+    padding: 8px 20px;
+    border-radius: 50px;
+    display: inline-block;
+    margin-bottom: 16px;
+  }
+
+  /* floating hearts overlay */
+  .floating-hearts {
+    position: fixed; inset: 0;
+    pointer-events: none; z-index: 999;
+    display: none;
+  }
+  .fh {
+    position: absolute;
+    animation: floatUp 4.5s ease-in forwards;
+    font-size: 28px;
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+    100% { transform: translateY(-90vh) rotate(360deg) scale(0.3); opacity: 0; }
+  }
+
+  /* confetti */
+  .confetti-piece {
+    position: fixed; width: 9px; height: 9px;
+    border-radius: 2px;
+    animation: confettiFall 3s ease-in forwards;
+    z-index: 9999; pointer-events: none;
+  }
+  @keyframes confettiFall {
+    0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:480px) {
+    .notice-card       { padding:24px 18px; }
+    .ws-cell           { width:30px; height:30px; font-size:12px; }
+    .char-grid         { gap:8px; }
+    .match-item        { font-size:13px; padding:10px 8px; }
+    .letter-paper      { padding:28px 20px; }
+    .letter-paper::before { left:44px; }
+    .main              { padding: 20px 12px 60px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Background floating hearts -->
+<div class="bg-hearts" id="bgHearts"></div>
+
+<div class="top-border"></div>
+
+<div class="notice-board-header">
+  <div class="header-nails"></div>
+  <div class="header-nails right"></div>
+  <h1 class="header-title">🎉 Gokuldham ki Ek Khaas Khoj 🎉</h1>
+  <p class="header-sub">Tarak Mehta ka Ulta Chasma — Special Edition 💛</p>
+</div>
+
+<div class="progress-section">
+  <span class="progress-label">🏆 Progress</span>
+  <div style="flex:1; min-width:120px;">
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="globalProgress"></div>
+    </div>
+    <div class="progress-label-small" id="progressLabelSmall">Puzzle 0 / 4 Complete</div>
+  </div>
+  <span class="progress-pct" id="progressPct">0%</span>
+</div>
+
+<div class="main">
+
+  <!-- ═══════════ WELCOME ═══════════ -->
+  <div class="screen active" id="screen-welcome">
+    <div class="notice-card">
+      <div class="notice-pin"></div>
+      <div style="text-align:center; padding:10px 0;">
+        <span class="welcome-icon">🏘️</span>
+        <h2 class="welcome-title">Aye haye!<br>Tenu ek khaas kaam hai aaj!</h2>
+        <p class="welcome-text">
+          Taarak Mehta ka Ulta Chasma mein sab kehte hain —
+          <strong>"Sab milke karo, pyaar se karo!"</strong> ☺️<br><br>
+          Tere liye aaj Gokuldham Sabhagriha ne ek khaas puzzle challenge
+          organize kiya hai. 4 puzzles solve karo aur ek bahut bada surprise
+          wait kar raha hai teri liye… 💌
+        </p>
+        <div class="rules-wrap">
+          <div class="rules-title">📋 Kaise khelna hai?</div>
+          <div class="rule-item"><div class="rule-num">1</div><span>4 unique TMKOC puzzles complete karo</span></div>
+          <div class="rule-item"><div class="rule-num">2</div><span>Har puzzle mein thoda dimag lagao — Jethalal style! 🤣</span></div>
+          <div class="rule-item"><div class="rule-num">3</div><span>Saare puzzles complete karne ke baad ek special envelope milega</span></div>
+          <div class="rule-item"><div class="rule-num">4</div><span>Us envelope ke andar chhupa hai aaj ka sabse sachcha raaz 💕</span></div>
+        </div>
+        <button class="btn-primary" onclick="goToScreen('screen-p1')">
+          Shuru karo! Aaya nahi? — "Aaya boss!" 🚀
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ PUZZLE 1: Character Match ═══════════ -->
+  <div class="screen" id="screen-p1">
+    <div class="notice-card">
+      <div class="notice-pin"></div>
+      <div class="puzzle-number">Puzzle 1 of 4</div>
+      <h2 class="puzzle-title">👨‍👩‍👧 Character ka Partner Kaun?</h2>
+      <p class="puzzle-desc">
+        Gokuldham ke characters ko unke favourite cheezon se match karo!
+        Left mein character, right mein unki pehchaan. Click karke match banao. 🎯
+      </p>
+      <div id="p1-score-label" class="p1-score-display" style="display:none;"></div>
+      <div class="char-grid">
+        <div class="char-col">
+          <div class="char-col-label">👤 Character</div>
+          <div class="match-item" id="left-0" onclick="selectLeft(0)">Jethalal</div>
+          <div class="match-item" id="left-1" onclick="selectLeft(1)">Taarak Mehta</div>
+          <div class="match-item" id="left-2" onclick="selectLeft(2)">Bhide</div>
+          <div class="match-item" id="left-3" onclick="selectLeft(3)">Popatlal</div>
+          <div class="match-item" id="left-4" onclick="selectLeft(4)">Bapuji</div>
+          <div class="match-item" id="left-5" onclick="selectLeft(5)">Dr. Haathi</div>
+        </div>
+        <div class="char-col">
+          <div class="char-col-label">🌟 Pehchaan</div>
+          <div class="match-item" id="right-0" onclick="selectRight(0)">Shaadi ki talash 💍</div>
+          <div class="match-item" id="right-1" onclick="selectRight(1)">Bhakti aur walks 🙏</div>
+          <div class="match-item" id="right-2" onclick="selectRight(2)">Gada maal gada 💰</div>
+          <div class="match-item" id="right-3" onclick="selectRight(3)">Ulta Chasma column ✍️</div>
+          <div class="match-item" id="right-4" onclick="selectRight(4)">Secretary saab 📋</div>
+          <div class="match-item" id="right-5" onclick="selectRight(5)">Mota bhai 🐘</div>
+        </div>
+      </div>
+      <div id="p1-next" style="display:none; text-align:center; margin-top:18px;">
+        <button class="btn-gold" onclick="completeP1()">Agli Puzzle ki taraf! →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ PUZZLE 2: Dialogue Fill ═══════════ -->
+  <div class="screen" id="screen-p2">
+    <div class="notice-card">
+      <div class="notice-pin"></div>
+      <div class="puzzle-number">Puzzle 2 of 4</div>
+      <h2 class="puzzle-title">🎤 Famous Dialogue Bharo!</h2>
+      <p class="puzzle-desc">
+        TMKOC ke famous dialogues mein blank fill karo! Sahi option pe click karo.
+        3 mein se 2 sahi karo toh pass! 🏆
+      </p>
+      <div class="d2-progress" id="d2-progress">Question 1 of 3</div>
+      <div id="dialogue-container"></div>
+      <div style="text-align:center; margin-top:18px;">
+        <button class="btn-gold" id="d2-next-btn"   style="display:none;" onclick="nextDialogue()">Agle dialogue ki taraf! →</button>
+        <button class="btn-gold" id="d2-finish-btn" style="display:none;" onclick="completeP2()">Puzzle 3 mein chalo! →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ PUZZLE 3: Emoji Decode ═══════════ -->
+  <div class="screen" id="screen-p3">
+    <div class="notice-card">
+      <div class="notice-pin"></div>
+      <div class="puzzle-number">Puzzle 3 of 4</div>
+      <h2 class="puzzle-title">🔍 Emoji se Pehchano!</h2>
+      <p class="puzzle-desc">
+        Yeh emojis ek TMKOC character ya jagah ko describe kar rahe hain!
+        Decode karo aur naam type karo. Hint available hai zaroorat pade toh! 🤔
+      </p>
+      <div id="emoji-puzzle-container"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════ PUZZLE 4: Word Search ═══════════ -->
+  <div class="screen" id="screen-p4">
+    <div class="notice-card">
+      <div class="notice-pin"></div>
+      <div class="puzzle-number">Puzzle 4 of 4</div>
+      <h2 class="puzzle-title">🔤 Gokuldham Word Search!</h2>
+      <p class="puzzle-desc">
+        Grid mein chhupe TMKOC ke 6 characters ke naam dhundho!
+        Click aur drag karke select karo. 4 naam dhundhe toh pass! ✨
+      </p>
+      <div class="word-list" id="ws-wordlist"></div>
+      <div class="wordsearch-wrap">
+        <div class="wordsearch-grid" id="ws-grid" style="grid-template-columns: repeat(10, 36px);"></div>
+      </div>
+      <div id="ws-found-count" style="font-family:'Baloo 2',cursive; font-weight:800; color:var(--primary); margin-top:12px; font-size:14px;"></div>
+      <div id="ws-next-wrap" style="display:none; text-align:center; margin-top:18px;">
+        <button class="btn-gold" onclick="completeP4()">💌 Kuch khaas hai tere liye...</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ LOVE LETTER SCREEN ═══════════ -->
+  <div class="screen" id="screen-love">
+    <div class="notice-card">
+      <div class="notice-pin"></div>
+      <div class="congrats-banner">🌟 Mission Complete! 🌟</div>
+      <h2 class="puzzle-title">💌 Tere Liye Ek Khat...</h2>
+      <p class="puzzle-desc">
+        Tune saare puzzles solve kar liye — Gokuldham ki sabse brave bandi! 🥇<br>
+        Yeh envelope tere liye hai. Khol ke dekh... 💕
+      </p>
+      <div class="love-btn-wrap">
+        <div class="love-envelope" id="loveEnvelope" onclick="revealLetter()">
+          <div class="env-body"></div>
+          <div class="env-flap" id="envFlap"></div>
+          <div class="env-triangle-bottom"></div>
+          <div class="env-heart" id="envHeart">💌</div>
+        </div>
+        <p style="font-size:12px; color:#ccc; margin-top:6px; font-family:'Baloo 2',cursive;">
+          ↑ Yahan click karo
+        </p>
+      </div>
+
+      <div class="letter-wrap" id="letterWrap">
+        <div class="letter-paper">
+          <span class="letter-dear">My Dearest Adyasha,</span>
+          <div class="letter-body" id="letterBody"></div>
+          <span class="letter-sig" id="letterSig" style="display:none;">
+            With all my love,<br>Aryan ❤️
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<div class="toast" id="toast"></div>
+<div class="floating-hearts" id="floatingHearts"></div>
+
+<script>
+// ═══════════════════════════════════════
+// BG HEARTS
+// ═══════════════════════════════════════
+(function spawnBgHearts() {
+  const wrap = document.getElementById('bgHearts');
+  const emojis = ['♥','💕','🌸','✨'];
+  for (let i = 0; i < 18; i++) {
+    const el = document.createElement('div');
+    el.className = 'bg-heart';
+    el.textContent = emojis[i % emojis.length];
+    el.style.left = (Math.random() * 100) + 'vw';
+    el.style.animationDuration = (18 + Math.random() * 20) + 's';
+    el.style.animationDelay    = -(Math.random() * 30) + 's';
+    el.style.fontSize = (20 + Math.random() * 20) + 'px';
+    wrap.appendChild(el);
+  }
+})();
+
+// ═══════════════════════════════════════
+// GLOBAL STATE
+// ═══════════════════════════════════════
+let puzzlesCompleted = 0;
+const TOTAL_PUZZLES  = 4;
+const puzzleNames    = ['Character Match','Dialogue Fill','Emoji Decode','Word Search'];
+
+function updateProgress() {
+  const pct = Math.round((puzzlesCompleted / TOTAL_PUZZLES) * 100);
+  document.getElementById('globalProgress').style.width = pct + '%';
+  document.getElementById('progressPct').textContent = pct + '%';
+  const label = puzzlesCompleted < TOTAL_PUZZLES
+    ? `Puzzle ${puzzlesCompleted} / ${TOTAL_PUZZLES} Complete${puzzlesCompleted > 0 ? ' — ' + puzzleNames[puzzlesCompleted-1] + ' ✓' : ''}`
+    : '🎉 All 4 Puzzles Complete!';
+  document.getElementById('progressLabelSmall').textContent = label;
+}
+
+function goToScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showToast(msg, isError = false) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast' + (isError ? ' error' : '') + ' show';
+  setTimeout(() => { t.className = 'toast' + (isError ? ' error' : ''); }, 2800);
+}
+
+function spawnConfetti() {
+  const colors = ['#FF8A65','#F7C948','#8B1E3F','#4CAF50','#2196F3'];
+  for (let i = 0; i < 50; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti-piece';
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.top  = '-20px';
+    el.style.background       = colors[Math.floor(Math.random() * colors.length)];
+    el.style.animationDelay   = Math.random() * 1.5 + 's';
+    el.style.animationDuration = (2 + Math.random() * 2) + 's';
+    el.style.borderRadius     = Math.random() > 0.5 ? '50%' : '2px';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 4000);
+  }
+}
+
+// ═══════════════════════════════════════
+// PUZZLE 1 — CHARACTER MATCH
+// ═══════════════════════════════════════
+const p1Answers = { 0:2, 1:3, 2:4, 3:0, 4:1, 5:5 };
+let p1SelectedLeft = null;
+let p1CorrectCount = 0;
+
+function selectLeft(idx) {
+  if (document.getElementById('left-'+idx).classList.contains('disabled')) return;
+  document.querySelectorAll('[id^="left-"]').forEach(el => {
+    if (!el.classList.contains('correct')) el.classList.remove('selected');
+  });
+  p1SelectedLeft = idx;
+  document.getElementById('left-'+idx).classList.add('selected');
+}
+
+function selectRight(idx) {
+  if (document.getElementById('right-'+idx).classList.contains('disabled')) return;
+  if (p1SelectedLeft === null) { showToast('Pehle left se character chuno! 😄', true); return; }
+  const correct = p1Answers[p1SelectedLeft] === idx;
+  const leftEl  = document.getElementById('left-'+p1SelectedLeft);
+  const rightEl = document.getElementById('right-'+idx);
+  if (correct) {
+    leftEl.classList.remove('selected'); leftEl.classList.add('correct','disabled');
+    rightEl.classList.add('correct','disabled');
+    p1CorrectCount++;
+    showToast('Bilkul sahi! 🎉');
+    spawnConfetti();
+  } else {
+    leftEl.classList.remove('selected'); leftEl.classList.add('wrong');
+    rightEl.classList.add('wrong');
+    setTimeout(() => { leftEl.classList.remove('wrong'); rightEl.classList.remove('wrong'); }, 600);
+    showToast('Galat! Phir try karo Jethalal! 😂', true);
+  }
+  p1SelectedLeft = null;
+  const label = document.getElementById('p1-score-label');
+  label.style.display = 'block';
+  label.textContent = `✅ Score: ${p1CorrectCount} / ${Object.keys(p1Answers).length} correct`;
+  if (p1CorrectCount >= 4) {
+    setTimeout(() => { document.getElementById('p1-next').style.display = 'block'; }, 400);
+  }
+}
+
+function completeP1() {
+  puzzlesCompleted = Math.max(puzzlesCompleted, 1);
+  updateProgress();
+  spawnConfetti();
+  goToScreen('screen-p2');
+  initP2();
+}
+
+// ═══════════════════════════════════════
+// PUZZLE 2 — DIALOGUE FILL
+// ═══════════════════════════════════════
+const dialogues = [
+  {
+    char:'Jethalal 😄',
+    text:'Arey yaar, ______ ke bina meri zindagi adhoori hai!',
+    blank:'______',
+    options:['Daya','Babita ji','Bhide'],
+    answer:1,
+    explain:'Jethalal hamesha "Babita ji" ke liye pareshaan rehte hain! 😂'
+  },
+  {
+    char:'Bapuji 🙏',
+    text:'Beta, ek baat yaad rakhna — ______ se bada koi dharam nahi.',
+    blank:'______',
+    options:['Paise','Insaniyat','Khana'],
+    answer:1,
+    explain:'Bapuji hamesha insaniyat ki baat karte hain! 🌟'
+  },
+  {
+    char:'Bhide 📋',
+    text:'Main Gokuldham Society ka ______ hoon, meri zimmedaari sabse badi hai!',
+    blank:'______',
+    options:['President','Secretary','Treasurer'],
+    answer:1,
+    explain:'Bhide Society ke proud Secretary hain! 😄'
+  }
+];
+let d2Current = 0, d2Score = 0, d2Answered = false;
+
+function initP2() { d2Current=0; d2Score=0; renderDialogue(); }
+
+function renderDialogue() {
+  d2Answered = false;
+  document.getElementById('d2-progress').textContent = `Question ${d2Current+1} of ${dialogues.length}`;
+  document.getElementById('d2-next-btn').style.display   = 'none';
+  document.getElementById('d2-finish-btn').style.display = 'none';
+  const d = dialogues[d2Current];
+  const parts = d.text.split(d.blank);
+  document.getElementById('dialogue-container').innerHTML = `
+    <div class="dialogue-card">
+      <div class="dialogue-char">${d.char}</div>
+      <div class="dialogue-text">
+        "${parts[0]}<span class="dialogue-blank" id="d2-blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>${parts[1]}"
+      </div>
+      <div class="dialogue-options" id="d2-opts">
+        ${d.options.map((o,i)=>`<button class="opt-btn" onclick="answerDialogue(${i})">${o}</button>`).join('')}
+      </div>
+      <div id="d2-explain" style="display:none; margin-top:12px; font-size:13px; color:var(--subtext); font-style:italic;"></div>
+    </div>`;
+}
+
+function answerDialogue(idx) {
+  if (d2Answered) return;
+  d2Answered = true;
+  const d = dialogues[d2Current];
+  const opts = document.querySelectorAll('.opt-btn');
+  opts.forEach(o => o.disabled = true);
+  document.getElementById('d2-blank').textContent = d.options[idx];
+  document.getElementById('d2-explain').style.display = 'block';
+  if (idx === d.answer) {
+    opts[idx].classList.add('correct-opt');
+    d2Score++;
+    document.getElementById('d2-explain').textContent = '✅ ' + d.explain;
+    document.getElementById('d2-blank').style.color = 'var(--green)';
+    showToast('Sahi jawab! 🎊');
+    spawnConfetti();
+  } else {
+    opts[idx].classList.add('wrong-opt');
+    opts[d.answer].classList.add('correct-opt');
+    document.getElementById('d2-explain').textContent = '❌ Sahi jawab: ' + d.options[d.answer] + ' — ' + d.explain;
+    document.getElementById('d2-blank').textContent = d.options[d.answer];
+    document.getElementById('d2-blank').style.color = 'var(--primary)';
+    showToast('Arey! Galat ho gaya 😅', true);
+  }
+  if (d2Current < dialogues.length - 1)
+    document.getElementById('d2-next-btn').style.display = 'inline-block';
+  else
+    document.getElementById('d2-finish-btn').style.display = 'inline-block';
+}
+
+function nextDialogue() { d2Current++; renderDialogue(); }
+
+function completeP2() {
+  puzzlesCompleted = Math.max(puzzlesCompleted, 2);
+  updateProgress();
+  spawnConfetti();
+  goToScreen('screen-p3');
+  initP3();
+}
+
+// ═══════════════════════════════════════
+// PUZZLE 3 — EMOJI DECODE
+// ═══════════════════════════════════════
+const emojiPuzzles = [
+  { emojis:'🌻👒🎙️🤓', hint:'Woh column likhte hain Duniya Ne Undha Chasma ke liye', answers:['taarak mehta','tarak mehta','taarak','tarak'], display:'Taarak Mehta' },
+  { emojis:'🐘🍽️👨‍⚕️😄', hint:'Inko khaana bahut pasand hai, doctor bhi hain', answers:['dr haathi','doctor haathi','haathi','dr. haathi'], display:'Dr. Haathi' },
+  { emojis:'🏘️🌳🏠❤️', hint:'TMKOC ki woh jagah jahan sab rehte hain', answers:['gokuldham','gokuldham society'], display:'Gokuldham' },
+  { emojis:'💍🗞️📸😅', hint:'Yeh senior journalist hain, shaadi aaj tak nahi hui', answers:['popatlal','popat lal'], display:'Popatlal' }
+];
+let ep3Current = 0, ep3Score = 0, ep3Solved = [];
+
+function initP3() { ep3Current=0; ep3Score=0; ep3Solved=new Array(emojiPuzzles.length).fill(false); renderEmojiPuzzle(); }
+
+function renderEmojiPuzzle() {
+  const p = emojiPuzzles[ep3Current];
+  const dots = emojiPuzzles.map((_,i) => `<div class="e-dot ${ep3Solved[i]?'solved':(i===ep3Current?'active':'')}"></div>`).join('');
+  document.getElementById('emoji-puzzle-container').innerHTML = `
+    <div class="emoji-puzzle">
+      <div class="emoji-q-num">Riddle ${ep3Current+1} of ${emojiPuzzles.length}</div>
+      <span class="emoji-row">${p.emojis}</span>
+      <div class="emoji-hint" id="ep3-hint" style="display:none;">💡 Hint: ${p.hint}</div>
+      <input type="text" class="emoji-answer-input" id="ep3-input" placeholder="Naam type karo..." />
+      <br>
+      <button class="emoji-check-btn" onclick="checkEmoji()">Check! 🔍</button>
+      <button class="btn-outline" onclick="toggleHint()" style="margin-left:10px; margin-top:12px; font-size:13px; padding:9px 18px;">💡 Hint</button>
+    </div>
+    <div class="emoji-nav">
+      <div class="emoji-status-dots">${dots}</div>
+      <div style="font-family:'Baloo 2',cursive; font-size:12px; color:#bbb;">
+        ✅ ${ep3Solved.filter(Boolean).length} / ${emojiPuzzles.length} solved
+      </div>
+    </div>
+    <div id="ep3-next-wrap" style="text-align:center; margin-top:16px; display:none;"></div>`;
+  document.getElementById('ep3-input').addEventListener('keyup', e => { if(e.key==='Enter') checkEmoji(); });
+}
+
+function toggleHint() {
+  const h = document.getElementById('ep3-hint');
+  h.style.display = h.style.display==='none' ? 'block' : 'none';
+}
+
+function checkEmoji() {
+  const input = document.getElementById('ep3-input');
+  const val   = input.value.trim().toLowerCase();
+  if (!val) { showToast('Kuch toh type karo! 😄', true); return; }
+  const p = emojiPuzzles[ep3Current];
+  if (p.answers.includes(val)) {
+    input.classList.add('correct-input');
+    input.value = '✅ ' + p.display;
+    input.disabled = true;
+    ep3Solved[ep3Current] = true;
+    ep3Score++;
+    showToast('Wah! Bilkul sahi! 🎉');
+    spawnConfetti();
+    showEmojiNext();
+  } else {
+    input.classList.add('wrong-input');
+    showToast('Hmm... dobara socho! 🤔', true);
+    setTimeout(() => { input.classList.remove('wrong-input'); input.value=''; }, 600);
+  }
+}
+
+function showEmojiNext() {
+  const wrap = document.getElementById('ep3-next-wrap');
+  wrap.style.display = 'block';
+  if (ep3Current < emojiPuzzles.length - 1) {
+    wrap.innerHTML = `<button class="btn-gold" onclick="nextEmoji()">Agli riddle! →</button>`;
+  } else {
+    puzzlesCompleted = Math.max(puzzlesCompleted, 3);
+    updateProgress();
+    wrap.innerHTML = `<button class="btn-gold" onclick="completeP3()">🎊 Last Puzzle! →</button>`;
+  }
+}
+
+function nextEmoji()  { ep3Current++; renderEmojiPuzzle(); }
+function completeP3() { spawnConfetti(); goToScreen('screen-p4'); initP4(); }
+
+// ═══════════════════════════════════════
+// PUZZLE 4 — WORD SEARCH
+// ═══════════════════════════════════════
+const GRID_SIZE = 10;
+const wsWords   = ['JETHALAL','DAYABEN','BHIDE','BAPUJI','SODHI','TAARAK'];
+const baseGrid  = [
+  'J','E','T','H','A','L','A','L','X','Q',
+  'I','A','B','H','I','D','E','A','S','O',
+  'D','Y','O','A','T','B','N','E','K','D',
+  'A','B','T','P','U','J','I','N','B','H',
+  'Y','A','A','P','J','A','K','V','B','I',
+  'A','P','R','U','I','P','O','X','Q','J',
+  'B','U','A','J','E','U','T','O','L','K',
+  'E','J','K','I','L','J','H','R','B','M',
+  'N','I','S','O','D','H','I','P','K','N',
+  'Q','T','A','A','R','A','K','L','E','P'
+];
+const wordPositions = {
+  'JETHALAL':[{r:0,c:0},{r:0,c:1},{r:0,c:2},{r:0,c:3},{r:0,c:4},{r:0,c:5},{r:0,c:6},{r:0,c:7}],
+  'DAYABEN': [{r:3,c:0},{r:4,c:0},{r:5,c:0},{r:6,c:0},{r:7,c:0},{r:8,c:0},{r:8,c:1}],
+  'BHIDE':   [{r:1,c:2},{r:1,c:3},{r:1,c:4},{r:1,c:5},{r:1,c:6}],
+  'BAPUJI':  [{r:3,c:3},{r:3,c:4},{r:3,c:5},{r:3,c:6},{r:3,c:7},{r:3,c:8}],
+  'SODHI':   [{r:8,c:2},{r:8,c:3},{r:8,c:4},{r:8,c:5},{r:8,c:6}],
+  'TAARAK':  [{r:9,c:1},{r:9,c:2},{r:9,c:3},{r:9,c:4},{r:9,c:5},{r:9,c:6}]
+};
+const gridLetters = [...baseGrid];
+(function placeWords() {
+  Object.entries(wordPositions).forEach(([word,cells]) => {
+    cells.forEach((cell,i) => { gridLetters[cell.r*GRID_SIZE+cell.c] = word[i]; });
+  });
+})();
+
+let wsSelecting=false, wsStartCell=null, wsSelectedCells=[], wsFoundWords=new Set();
+
+function initP4() { wsFoundWords=new Set(); renderWordSearch(); }
+
+function renderWordSearch() {
+  document.getElementById('ws-wordlist').innerHTML = wsWords.map(w =>
+    `<div class="word-chip" id="wchip-${w}">${w}</div>`).join('');
+  const grid = document.getElementById('ws-grid');
+  grid.innerHTML = '';
+  gridLetters.forEach((letter,idx) => {
+    const cell = document.createElement('div');
+    cell.className   = 'ws-cell';
+    cell.textContent = letter;
+    cell.dataset.idx = idx;
+    cell.addEventListener('mousedown', ()  => wsStart(idx));
+    cell.addEventListener('mouseover', ()  => wsOver(idx));
+    cell.addEventListener('mouseup',   ()  => wsEnd());
+    cell.addEventListener('touchstart', e  => { e.preventDefault(); wsStart(idx); }, {passive:false});
+    cell.addEventListener('touchmove',  e  => {
+      e.preventDefault();
+      const t  = e.touches[0];
+      const el = document.elementFromPoint(t.clientX, t.clientY);
+      if (el && el.dataset.idx !== undefined) wsOver(parseInt(el.dataset.idx));
+    }, {passive:false});
+    cell.addEventListener('touchend', () => wsEnd());
+    grid.appendChild(cell);
+  });
+  document.addEventListener('mouseup', wsEnd);
+  updateWSCount();
+}
+
+function wsStart(idx) { wsSelecting=true; wsStartCell=idx; wsSelectedCells=[idx]; updateWSHighlight(); }
+
+function wsOver(idx) {
+  if (!wsSelecting) return;
+  const r0=Math.floor(wsStartCell/GRID_SIZE), c0=wsStartCell%GRID_SIZE;
+  const r1=Math.floor(idx/GRID_SIZE),         c1=idx%GRID_SIZE;
+  const dr=r1-r0, dc=c1-c0;
+  const len=Math.max(Math.abs(dr),Math.abs(dc));
+  if (len===0) { wsSelectedCells=[wsStartCell]; updateWSHighlight(); return; }
+  const sr=dr===0?0:(dr>0?1:-1), sc=dc===0?0:(dc>0?1:-1);
+  if (!(dr===0||dc===0||Math.abs(dr)===Math.abs(dc))) { wsSelectedCells=[wsStartCell]; updateWSHighlight(); return; }
+  const cells=[];
+  for(let i=0;i<=len;i++) cells.push((r0+i*sr)*GRID_SIZE+(c0+i*sc));
+  wsSelectedCells=cells; updateWSHighlight();
+}
+
+function wsEnd() {
+  if (!wsSelecting) return;
+  wsSelecting = false;
+  const word    = wsSelectedCells.map(i=>gridLetters[i]).join('');
+  const wordRev = word.split('').reverse().join('');
+  let found = null;
+  if (wsWords.includes(word)    && !wsFoundWords.has(word))    found=word;
+  else if (wsWords.includes(wordRev) && !wsFoundWords.has(wordRev)) found=wordRev;
+  if (found) {
+    wsFoundWords.add(found);
+    wsSelectedCells.forEach(i => document.querySelector(`[data-idx="${i}"]`).classList.add('found'));
+    document.getElementById('wchip-'+found).classList.add('found-word');
+    showToast(`"${found}" mila! 🌟`);
+    spawnConfetti();
+    updateWSCount();
+    if (wsFoundWords.size >= 4)
+      setTimeout(() => { document.getElementById('ws-next-wrap').style.display='block'; }, 500);
+  } else {
+    document.querySelectorAll('.ws-cell.selecting').forEach(c => c.classList.remove('selecting'));
+  }
+  wsSelectedCells=[]; updateWSHighlight();
+}
+
+function updateWSHighlight() {
+  document.querySelectorAll('.ws-cell').forEach(c => { if(!c.classList.contains('found')) c.classList.remove('selecting'); });
+  wsSelectedCells.forEach(i => {
+    const c = document.querySelector(`[data-idx="${i}"]`);
+    if (c && !c.classList.contains('found')) c.classList.add('selecting');
+  });
+}
+
+function updateWSCount() {
+  document.getElementById('ws-found-count').textContent =
+    `Mila: ${wsFoundWords.size} / ${wsWords.length} — (4 chahiye pass ke liye!)`;
+}
+
+function completeP4() {
+  puzzlesCompleted = Math.max(puzzlesCompleted, 4);
+  updateProgress();
+  spawnConfetti();
+  setTimeout(spawnConfetti, 400);
+  goToScreen('screen-love');
+}
+
+// ═══════════════════════════════════════
+// LOVE LETTER — TYPEWRITER REVEAL
+// ═══════════════════════════════════════
+const letterParagraphs = [
+  "If you've reached this part, thank you for playing through all of this. Every puzzle was just an excuse to make you smile for a few minutes.",
+  "I know you're still upset because of what happened between us. Maybe I deserved that anger. I'm not writing this to prove I'm right or to win an argument. I just wanted you to know what has been sitting in my heart.",
+  "You mean so much more to me than I ever manage to put into words. You're the person I want to tell everything to first — the good days, the bad days, the random little things that happen. Somehow, life feels lighter when you're around.",
+  "We fought, and I hate that we did. But one fight doesn't erase everything I feel for you. It doesn't erase every smile, every laugh, every memory, or every little moment that made me fall for you even more.",
+  "I don't expect you to stop being angry immediately. Take all the time you need. I only hope that whenever you think about us, you remember that behind every mistake I made was someone who genuinely loves you.",
+  "I promise I'll keep trying to be better — not because I have to, but because you're worth becoming a better person for.",
+  "If one day you find a little space in your heart to forgive me, I'll be there.",
+  "And until then... I'll still choose you. Every single time."
+];
+
+let letterRevealed = false;
+
+function revealLetter() {
+  if (letterRevealed) return;
+  letterRevealed = true;
+
+  const envelope = document.getElementById('loveEnvelope');
+  envelope.style.animation = 'none';
+  envelope.style.cursor    = 'default';
+
+  document.getElementById('envFlap').classList.add('open');
+  document.getElementById('envHeart').style.transform = 'translate(-50%,-180%) scale(1.4)';
+  document.getElementById('envHeart').textContent     = '💖';
+
+  setTimeout(() => {
+    const wrap = document.getElementById('letterWrap');
+    wrap.style.display = 'block';
+    typewriterReveal(letterParagraphs, 0);
+  }, 900);
+
+  spawnHearts();
+}
+
+function typewriterReveal(paras, pIdx) {
+  if (pIdx >= paras.length) {
+    // show signature
+    setTimeout(() => {
+      const sig = document.getElementById('letterSig');
+      sig.style.display = 'block';
+      sig.style.animation = 'fadeSlide 0.6s ease';
+      spawnConfetti();
+      setTimeout(spawnConfetti, 500);
+      spawnHearts();
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }, 400);
+    return;
+  }
+
+  const body   = document.getElementById('letterBody');
+  const p      = document.createElement('p');
+  const cursor = document.createElement('span');
+  cursor.className = 'tw-cursor';
+  p.appendChild(cursor);
+  body.appendChild(p);
+
+  const text     = paras[pIdx];
+  let   charIdx  = 0;
+  const speed    = 22; // ms per char
+
+  const interval = setInterval(() => {
+    if (charIdx < text.length) {
+      cursor.insertAdjacentText('beforebegin', text[charIdx]);
+      charIdx++;
+      // gentle scroll to keep text in view
+      if (charIdx % 40 === 0) window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    } else {
+      clearInterval(interval);
+      cursor.remove();
+      setTimeout(() => typewriterReveal(paras, pIdx + 1), 520);
+    }
+  }, speed);
+}
+
+function spawnHearts() {
+  const wrap   = document.getElementById('floatingHearts');
+  wrap.style.display = 'block';
+  const emojis = ['💖','💕','❤️','🌸','💛','✨','💗','🥰'];
+  for (let i = 0; i < 22; i++) {
+    const h = document.createElement('div');
+    h.className = 'fh';
+    h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    h.style.left             = (Math.random()*90+5)+'vw';
+    h.style.bottom           = '-60px';
+    h.style.animationDelay   = (Math.random()*3)+'s';
+    h.style.fontSize         = (18+Math.random()*20)+'px';
+    wrap.appendChild(h);
+  }
+  setTimeout(() => { wrap.style.display='none'; wrap.innerHTML=''; }, 7000);
+}
+</script>
+</body>
+</html>
